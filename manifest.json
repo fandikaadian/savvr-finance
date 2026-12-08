@@ -1,0 +1,20 @@
+{
+  "name": "SAVVR — Catatan Keuangan Cepat",
+  "short_name": "SAVVR",
+  "description": "Aplikasi pencatat keuangan, dompet multi-aset, anggaran 50/30/20, dan asisten AI Savvy untuk Web & Handphone.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

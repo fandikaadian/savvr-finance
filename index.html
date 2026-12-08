@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-mode="personal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#121212" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="SAVVR — Aplikasi pencatat keuangan cepat untuk Web & Handphone. Multi-dompet, anggaran 50/30/20, laporan arus kas, dan asisten Savvy." />
+  <title>SAVVR — Catatan Keuangan Cepat</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <div class="brand-row">
+        <div class="brand-logo">SAVVR<span class="dot">.</span></div>
+        <button id="btn-mode-sidebar" class="mode-pill" type="button" title="Ganti mode akun">
+          <span id="sidebar-mode-label">Personal</span>
+          <span id="sidebar-mode-badge" class="mode-badge hidden"></span>
+          <span>⌄</span>
+        </button>
+      </div>
+
+      <div class="sidebar-balance">
+        <div class="lbl">Total saldo bersih</div>
+        <div id="sidebar-total-balance" class="val tnum">Rp 0</div>
+      </div>
+
+      <div class="sidebar-actions">
+        <button id="btn-add-tx-sidebar" class="btn-brand grow" type="button">
+          <span>+ Catat</span>
+          <span class="kbd-hint">N</span>
+        </button>
+        <button id="btn-transfer-sidebar" class="btn-ghost-dark" type="button" title="Transfer antar dompet">⇄</button>
+      </div>
+
+      <nav id="sidebar-nav" class="nav-list"></nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-theme-sidebar" class="icon-btn" type="button" title="Ganti tema gelap/terang">🌓</button>
+        <button id="btn-savvy-sidebar" class="btn-ghost-dark" style="flex:1;justify-content:center;font-size:13px;" type="button">✨ Tanya Savvy</button>
+        <button id="btn-settings-sidebar" class="icon-btn" type="button" title="Pengaturan & Backup">⚙️</button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="main-area">
+      <!-- FX & Market Marquee Strip -->
+      <div class="ticker-strip" aria-label="Kurs dan pasar terkini">
+        <span class="ticker-item">USD/IDR <strong>16.245</strong> <span class="ticker-up">▲0,12%</span></span>
+        <span class="ticker-item">SGD/IDR <strong>12.110</strong> <span class="ticker-up">▲0,08%</span></span>
+        <span class="ticker-item">XAU/GR <strong>Rp 1.545.000</strong> <span class="ticker-up">▲1,15%</span></span>
+        <span class="ticker-item">IHSG <strong>7.312</strong> <span class="ticker-up">▲0,42%</span></span>
+        <span class="ticker-item">BTC/IDR <strong>Rp 1,64 M</strong> <span class="ticker-up">▲2,41%</span></span>
+        <span class="ticker-item">ETH/IDR <strong>Rp 52,4 jt</strong> <span class="ticker-down">▼0,35%</span></span>
+      </div>
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-mode-mobile" class="mobile-brand" type="button">
+            <span>SAVVR<span class="dot">.</span></span>
+            <span id="mobile-mode-pill" class="pill-brand" style="font-size:11px;">Personal ⌄</span>
+          </button>
+          <div class="page-title-wrap">
+            <h1 id="page-title">Beranda</h1>
+            <div id="page-subtitle" class="page-subtitle">Ringkasan keuangan bulan ini</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-box">
+            <span>🔍</span>
+            <input id="global-search" type="search" placeholder="Cari transaksi..." aria-label="Cari transaksi" />
+            <span class="search-slash">/</span>
+          </div>
+
+          <div class="month-switcher" aria-label="Pilih bulan">
+            <button id="btn-prev-month" type="button" aria-label="Bulan sebelumnya">‹</button>
+            <span id="current-month-label" class="tnum">Des 2026</span>
+            <button id="btn-next-month" type="button" aria-label="Bulan berikutnya">›</button>
+          </div>
+
+          <button id="btn-theme-top" class="icon-btn" type="button" title="Ganti tema">🌓</button>
+          <button id="btn-savvy-top" class="icon-btn" type="button" title="Asisten AI Savvy">✨</button>
+        </div>
+      </header>
+
+      <!-- PWA Install Banner (hidden unless installable) -->
+      <div id="install-banner" class="install-banner hidden">
+        <span>📲 Pasang <strong>SAVVR</strong> ke layar utama HP agar bisa dibuka offline seperti aplikasi native!</span>
+        <div style="display:flex;gap:8px;flex-shrink:0;">
+          <button id="btn-install-pwa" class="btn-brand" style="padding:6px 12px;font-size:12px;" type="button">Pasang App</button>
+          <button id="btn-dismiss-install" class="link-btn" style="color:#aaa;" type="button">✕</button>
+        </div>
+      </div>
+
+      <!-- VIEW CONTENT -->
+      <main id="view-container" class="view-container"></main>
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM DOCK -->
+  <nav class="mobile-dock" aria-label="Navigasi bawah">
+    <button class="dock-btn on" data-nav="beranda" type="button">
+      <span class="dock-ico">🏠</span>
+      <span>Beranda</span>
+    </button>
+    <button class="dock-btn" data-nav="dompet" type="button">
+      <span class="dock-ico">💳</span>
+      <span>Dompet</span>
+    </button>
+    <button id="btn-add-tx-dock" class="dock-add" type="button" aria-label="Catat transaksi baru">+</button>
+    <button class="dock-btn" data-nav="laporan" type="button">
+      <span class="dock-ico">📊</span>
+      <span>Laporan</span>
+    </button>
+    <button id="btn-more-dock" class="dock-btn" data-nav="lainnya" type="button">
+      <span class="dock-ico">⊞</span>
+      <span>Lainnya</span>
+    </button>
+  </nav>
+
+  <!-- MODAL ROOT -->
+  <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true"></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

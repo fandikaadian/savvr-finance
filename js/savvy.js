@@ -93,10 +93,13 @@ export function computeMonthlyMetrics(profile, year, monthIdx) {
   const remainingBudget = Math.max(0, totalBudget - expense);
   const safeDaily = Math.floor(remainingBudget / remainingDays);
 
-  // Health score 0-100
-  const savingsRate = income > 0 ? Math.max(0, (income - expense) / income) : 0.2;
-  const budgetDiscipline = totalBudget > 0 ? Math.max(0, 1 - Math.max(0, expense - totalBudget) / totalBudget) : 1;
-  const healthScore = Math.min(99, Math.max(35, Math.round(50 + savingsRate * 32 + budgetDiscipline * 18)));
+  // Health score 0-100 (0 when no transactions recorded yet)
+  let healthScore = 0;
+  if (monthTx.length > 0) {
+    const savingsRate = income > 0 ? Math.max(0, (income - expense) / income) : 0.2;
+    const budgetDiscipline = totalBudget > 0 ? Math.max(0, 1 - Math.max(0, expense - totalBudget) / totalBudget) : 1;
+    healthScore = Math.min(99, Math.max(35, Math.round(50 + savingsRate * 32 + budgetDiscipline * 18)));
+  }
 
   return {
     monthTx,

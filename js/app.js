@@ -279,7 +279,7 @@ function renderBeranda(profile, metrics) {
     ...profile.debts.filter((d) => !d.settled).map((d) => ({ title: d.person, emoji: d.kind === 'hutang' ? '💸' : '🤝', amount: d.amount, sub: `Jatuh tempo ${formatHumanDate(d.due)}` }))
   ].slice(0, 4);
 
-  const healthLabel = metrics.healthScore >= 80 ? 'Sangat Baik' : metrics.healthScore >= 65 ? 'Cukup Sehat' : 'Perlu Hemat';
+  const healthLabel = metrics.healthScore === 0 ? 'Belum ada data' : metrics.healthScore >= 80 ? 'Sangat Baik' : metrics.healthScore >= 65 ? 'Cukup Sehat' : 'Perlu Hemat';
 
   viewEl.innerHTML = `
     <section class="kpi-grid">
@@ -309,7 +309,7 @@ function renderBeranda(profile, metrics) {
         <div class="kpi-value tnum">${formatRp(metrics.netFlow, true)}</div>
         <div class="kpi-meta">
           <span class="pill-pos">Skor ${metrics.healthScore}/100 · ${healthLabel}</span>
-          <span class="pill-warn">🔥 ${profile.streak || 1} hari</span>
+          <span class="pill-warn">🔥 ${profile.streak || 0} hari</span>
         </div>
       </div>
     </section>
@@ -719,7 +719,7 @@ function renderTarget(profile) {
     </div>
 
     <div class="kpi-grid">
-      ${profile.goals.map((g) => {
+      ${profile.goals.length ? profile.goals.map((g) => {
         const pct = g.target > 0 ? Math.min(100, Math.round((g.saved / g.target) * 100)) : 0;
         return `
           <div class="card">
@@ -740,7 +740,7 @@ function renderTarget(profile) {
             </div>
           </div>
         `;
-      }).join('')}
+      }).join('') : '<div class="card" style="grid-column:1 / -1;"><div class="muted">Belum ada target tabungan. Ketuk <strong>+ Target Baru</strong> untuk mulai menabung.</div></div>'}
     </div>
   `;
 
@@ -975,7 +975,7 @@ function renderPengaturan(profile) {
             <input id="input-import-json" type="file" accept="application/json" class="hidden" />
           </label>
           <button id="btn-export-csv-2" class="chip" style="padding:10px 16px;" type="button">📄 Export CSV</button>
-          <button id="btn-reset-data" class="chip" style="padding:10px 16px;color:var(--neg);" type="button">♻️ Reset Data Demo</button>
+          <button id="btn-reset-data" class="chip" style="padding:10px 16px;color:var(--neg);" type="button">♻️ Reset Semua Data</button>
         </div>
       </div>
 
@@ -1015,7 +1015,7 @@ function renderPengaturan(profile) {
   });
   document.getElementById('btn-reset-data').addEventListener('click', () => {
     state = resetState();
-    showToast('Data demo berhasil direset');
+    showToast('Semua data berhasil dikosongkan');
     renderAll();
   });
 }
